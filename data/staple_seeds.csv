@@ -1,0 +1,116 @@
+name,usda_search_term,usda_fdc_id,kroger_search_term,category,tags
+Chicken breast,chicken breast raw boneless skinless,171077,chicken breast,protein,dairy-free
+Brown rice,brown rice cooked,168878,brown rice,grain,vegan
+Large eggs,eggs grade a large,748967,eggs,dairy,vegetarian
+Black beans,black beans cooked,173735,black beans,legume,vegan
+Broccoli,broccoli raw,,broccoli,vegetable,vegan
+Oats rolled,oats dry,,rolled oats,grain,vegan
+Peanut butter,peanut butter,,peanut butter,fat,vegan
+Canned tuna,tuna canned in water,,canned tuna,protein,dairy-free
+Sweet potato,sweet potato baked,,sweet potato,vegetable,vegan
+Ground beef,ground beef 90 lean,,ground beef,protein,dairy-free
+Whole milk,milk whole,,whole milk,dairy,vegetarian
+Pasta spaghetti,spaghetti dry,,spaghetti,grain,vegan
+Bananas,bananas raw,,bananas,fruit,vegan
+Greek yogurt,yogurt greek plain nonfat,,greek yogurt nonfat,dairy,vegetarian
+Cheddar cheese,cheddar cheese,,cheddar cheese,dairy,vegetarian
+Turkey breast,turkey breast raw boneless skinless,,turkey breast,protein,dairy-free
+Chicken thighs,chicken thigh meat only raw,,chicken thighs,protein,dairy-free
+Pork loin,pork loin tenderloin raw,,pork loin,protein,dairy-free
+Salmon fillet,salmon atlantic raw,,salmon fillet,protein,dairy-free
+Tilapia,tilapia raw,,tilapia fillet,protein,dairy-free
+Shrimp,shrimp raw,,raw shrimp,protein,dairy-free
+Firm tofu,tofu firm prepared with calcium,,firm tofu,protein,vegan
+Tempeh,tempeh cooked,,tempeh,protein,vegan
+Ground turkey,turkey ground 93% lean raw,,ground turkey,protein,dairy-free
+Cottage cheese,cheese cottage lowfat,,cottage cheese,dairy,vegetarian
+Rotisserie chicken,chicken broiler roasted meat only,,rotisserie chicken,protein,dairy-free
+Bacon,pork bacon raw,,bacon,protein,dairy-free
+Breakfast sausage,sausage pork breakfast links,,breakfast sausage,protein,dairy-free
+Deli turkey,turkey breast prepackaged deli,,sliced turkey,protein,dairy-free
+Canned sardines,fish sardine canned in oil,,sardines canned,protein,dairy-free
+White rice,rice white long-grain cooked,,white rice,grain,vegan
+Quinoa,quinoa cooked,,quinoa,grain,vegan
+Couscous,couscous cooked,,couscous,grain,vegan
+Pearl barley,barley pearled cooked,,barley,grain,vegan
+Whole wheat bread,bread whole-wheat commercially prepared,,whole wheat bread,grain,vegetarian
+Flour tortillas,tortilla flour commercially prepared,,flour tortillas,grain,vegetarian
+Corn tortillas,tortilla corn ready-to-bake,,corn tortillas,grain,vegan
+Pita bread,bread pita white enriched,,pita bread,grain,vegan
+English muffins,muffins english whole wheat,,english muffins,grain,vegetarian
+Instant white rice,rice white long-grain instant cooked,,instant white rice,grain,vegan
+Farro,farro cooked,,farro,grain,vegan
+Bulgur wheat,bulgur cooked,,bulgur,grain,vegan
+Grits,cereals corn grits white cooked,,grits,grain,vegetarian
+Red lentils,lentils pink or red raw,,red lentils,legume,vegan
+Dried chickpeas,chickpeas garbanzo beans raw,,dried chickpeas,legume,vegan
+Green lentils,lentils raw,,green lentils,legume,vegan
+Pinto beans canned,beans pinto mature seeds canned,,pinto beans,legume,vegan
+Kidney beans canned,beans kidney red mature seeds canned,,kidney beans,legume,vegan
+Cannellini beans,beans cannellini canned,,cannellini beans,legume,vegan
+Split peas,peas split mature seeds raw,,split peas,legume,vegan
+Edamame frozen,edamame frozen prepared,,edamame frozen,legume,vegan
+Hummus,hummus commercial,,hummus,legume,vegan
+Refried beans,refried beans canned,,refried beans,legume,vegetarian
+Fresh spinach,spinach raw,,fresh spinach,vegetable,vegan
+Kale,kale raw,,kale,vegetable,vegan
+Carrots,carrots raw,,carrots,vegetable,vegan
+Celery,celery raw,,celery,vegetable,vegan
+Red bell pepper,peppers sweet red raw,,bell pepper red,vegetable,vegan
+Yellow onion,onions yellow raw,,yellow onion,vegetable,vegan
+Russet potato,potatoes russet flesh and skin baked,,russet potato,vegetable,vegan
+Red potato,potatoes red flesh and skin baked,,red potato,vegetable,vegan
+Cauliflower,cauliflower raw,,cauliflower,vegetable,vegan
+Frozen spinach,spinach frozen chopped,,frozen spinach,vegetable,vegan
+Frozen stir fry vegetables,vegetables mixed frozen,,stir fry vegetables frozen,vegetable,vegan
+Frozen green beans,beans snap green frozen,,frozen green beans,vegetable,vegan
+Frozen peas,peas green frozen,,frozen peas,vegetable,vegan
+Frozen corn,corn sweet yellow frozen,,frozen corn,vegetable,vegan
+Brussels sprouts,brussels sprouts raw,,brussels sprouts,vegetable,vegan
+Asparagus,asparagus raw,,asparagus,vegetable,vegan
+Zucchini,squash summer zucchini raw,,zucchini,vegetable,vegan
+Yellow squash,squash summer all varieties raw,,yellow squash,vegetable,vegan
+Cucumber,cucumber with peel raw,,cucumber,vegetable,vegan
+Romaine lettuce,lettuce cos or romaine raw,,romaine lettuce,vegetable,vegan
+Iceberg lettuce,lettuce iceberg raw,,iceberg lettuce,vegetable,vegan
+Green cabbage,cabbage raw,,green cabbage,vegetable,vegan
+White mushrooms,mushrooms white raw,,mushrooms,vegetable,vegan
+Butternut squash,squash winter butternut raw,,butternut squash,vegetable,vegan
+Beets,beets raw,,beets,vegetable,vegan
+Eggplant,eggplant raw,,eggplant,vegetable,vegan
+Canned diced tomatoes,tomatoes red ripe canned diced,,diced tomatoes,vegetable,vegan
+Tomato paste,tomato products canned paste,,tomato paste,pantry,vegan
+Marinara sauce,sauce pasta ready-to-serve,,marinara sauce,pantry,vegan
+Salsa,salsa ready-to-serve,,salsa,pantry,vegan
+Apples,apples raw with skin,,apples,fruit,vegan
+Oranges,oranges raw all commercial varieties,,oranges,fruit,vegan
+Frozen blueberries,blueberries frozen unsweetened,,frozen blueberries,fruit,vegan
+Frozen strawberries,strawberries frozen unsweetened,,frozen strawberries,fruit,vegan
+Red grapes,grapes red or green raw,,red grapes,fruit,vegan
+Avocado,avocado raw all commercial varieties,,avocado,fruit,vegan
+Raisins,raisins seedless,,raisins,fruit,vegan
+Dried cranberries,cranberries dried sweetened,,dried cranberries,fruit,vegan
+Watermelon,watermelon raw,,watermelon,fruit,vegan
+Pineapple,pineapple raw all varieties,,pineapple,fruit,vegan
+Skim milk,milk nonfat fluid,,skim milk,dairy,vegetarian
+Almond milk,beverages almond milk unsweetened,,almond milk unsweetened,beverage,vegan
+Soy milk,beverages soy milk unsweetened,,soy milk unsweetened,beverage,vegan
+Mozzarella cheese,cheese mozzarella part skim,,mozzarella cheese,dairy,vegetarian
+Parmesan cheese,cheese parmesan grated,,parmesan cheese,dairy,vegetarian
+Feta cheese,cheese feta,,feta cheese,dairy,vegetarian
+Cream cheese,cheese cream,,cream cheese,dairy,vegetarian
+Butter,butter salted,,butter,fat,vegetarian
+Sour cream,cream sour cultured,,sour cream,dairy,vegetarian
+String cheese,cheese mozzarella sticks,,string cheese,dairy,vegetarian
+Olive oil,oil olive salad or cooking,,olive oil,fat,vegan
+Vegetable oil,oil soybean salad or cooking,,vegetable oil,fat,vegan
+Coconut oil,oil coconut,,coconut oil,fat,vegan
+Almonds,nuts almonds,,almonds,fat,vegan
+Walnuts,nuts walnuts english,,walnuts,fat,vegan
+Mixed nuts,nuts mixed,,mixed nuts,fat,vegan
+Sunflower seeds,seeds sunflower seed kernels dried,,sunflower seeds,fat,vegan
+Chia seeds,seeds chia dried,,chia seeds,fat,vegan
+Ground flaxseed,seeds flaxseed,,ground flaxseed,fat,vegan
+Chicken broth,soup chicken broth ready-to-serve,,chicken broth,pantry,dairy-free
+Vegetable broth,soup vegetable broth ready-to-serve,,vegetable broth,pantry,vegan
+Soy sauce,soy sauce made from soy and wheat,,soy sauce,pantry,vegan

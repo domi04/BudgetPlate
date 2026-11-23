@@ -1,1 +1,8 @@
 .env
+*.db
+__pycache__/
+.venv/
+venv/
+.DS_Store
+chroma/
+docs/IMPLEMENTATION_PLAN.md

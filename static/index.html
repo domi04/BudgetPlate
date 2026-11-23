@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgetPlate</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+</head>
+<body>
+  <main class="container" id="app-main">
+    <header class="page-header">
+      <h1>BudgetPlate</h1>
+      <p class="tagline">Cheapest weekly grocery list for your calorie and protein goals.</p>
+    </header>
+
+    <form id="goal-form" class="goal-form" novalidate>
+      <fieldset>
+        <legend>Nutrition goals</legend>
+        <label>
+          Weekly calories
+          <input type="number" name="calories" id="calories" min="1" value="2200" required inputmode="numeric" autocomplete="off" />
+        </label>
+        <label>
+          Protein (g)
+          <input type="number" name="protein_g" id="protein_g" min="0" step="1" value="150" required inputmode="numeric" autocomplete="off" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Budget &amp; store</legend>
+        <label>
+          Weekly budget (USD)
+          <input type="number" name="budget_usd" id="budget_usd" min="0.01" step="0.01" value="50" required inputmode="decimal" />
+        </label>
+        <label>
+          Zip code (for store prices)
+          <input type="text" name="zip_code" id="zip_code" maxlength="10" value="28677" required inputmode="numeric" autocomplete="postal-code" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dietary exclusions</legend>
+        <label>
+          <span class="visually-hidden">Dietary exclusions</span>
+          <textarea name="exclusions" id="exclusions" rows="2" placeholder="dairy, shellfish — optional, comma-separated"></textarea>
+        </label>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" id="submit-btn">
+          <span class="btn-label">Build my plan</span>
+        </button>
+      </div>
+    </form>
+
+    <section id="error" class="message error hidden" role="alert" aria-live="assertive"></section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div id="success-badge" class="success-badge hidden" aria-hidden="true">
+        <span class="icon" aria-hidden="true">✓</span>
+        <span>Plan ready</span>
+      </div>
+      <h2>Your weekly plan</h2>
+      <p id="plan-message" class="plan-message"></p>
+      <p id="plan-store" class="plan-store"></p>
+      <div id="plan-totals" class="plan-totals"></div>
+      <table id="plan-table" class="plan-table hidden">
+        <thead>
+          <tr>
+            <th>Food</th>
+            <th>Amount (g)</th>
+            <th>Cost</th>
+            <th>Calories</th>
+            <th>Protein (g)</th>
+          </tr>
+        </thead>
+        <tbody id="plan-table-body"></tbody>
+      </table>
+      <details class="raw-json">
+        <summary>Raw JSON</summary>
+        <pre id="results-json"></pre>
+      </details>
+    </section>
+  </main>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

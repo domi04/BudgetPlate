@@ -1,0 +1,25 @@
+name,usda_search_term,kroger_search_term,category,tags,reason
+Whole milk,milk whole,whole milk,dairy,vegetarian,unparseable_size:1/2 gal
+Rotisserie chicken,chicken broiler roasted meat only,rotisserie chicken,protein,dairy-free,unparseable_size:1 ct
+Flour tortillas,tortilla flour commercially prepared,flour tortillas,grain,vegetarian,unparseable_size:10 ct / 0.82 oz
+Corn tortillas,tortilla corn ready-to-bake,corn tortillas,grain,vegan,unparseable_size:30 ct / 24.9 oz
+Pita bread,bread pita white enriched,pita bread,grain,vegan,unparseable_size:4 ct / 11 oz
+English muffins,muffins english whole wheat,english muffins,grain,vegetarian,unparseable_size:6 ct / 13 oz
+Instant white rice,rice white long-grain instant cooked,instant white rice,grain,vegan,unparseable_size:28 onz
+Dried chickpeas,chickpeas garbanzo beans raw,dried chickpeas,legume,vegan,kroger_product_missing
+Celery,celery raw,celery,vegetable,vegan,unparseable_size:1 ct
+Red bell pepper,peppers sweet red raw,bell pepper red,vegetable,vegan,unparseable_size:1 ct
+Cauliflower,cauliflower raw,cauliflower,vegetable,vegan,unparseable_size:1 ct
+Iceberg lettuce,lettuce iceberg raw,iceberg lettuce,vegetable,vegan,unparseable_size:1 ct
+Oranges,oranges raw all commercial varieties,oranges,fruit,vegan,unparseable_size:1 each
+Avocado,avocado raw all commercial varieties,avocado,fruit,vegan,unparseable_size:1 each
+Dried cranberries,cranberries dried sweetened,dried cranberries,fruit,vegan,unparseable_size:5.000 ounces
+Watermelon,watermelon raw,watermelon,fruit,vegan,unparseable_size:1 ct
+Pineapple,pineapple raw all varieties,pineapple,fruit,vegan,unparseable_size:1 ct
+Skim milk,milk nonfat fluid,skim milk,dairy,vegetarian,unparseable_size:1/2 gal
+Almond milk,beverages almond milk unsweetened,almond milk unsweetened,beverage,vegan,unparseable_size:1/2 gal
+Butter,butter salted,butter,fat,vegetarian,unparseable_size:4 ct / 16 oz
+Olive oil,oil olive salad or cooking,olive oil,fat,vegan,unparseable_size:26 fl oz
+Vegetable oil,oil soybean salad or cooking,vegetable oil,fat,vegan,unparseable_size:48 fl oz
+Coconut oil,oil coconut,coconut oil,fat,vegan,unparseable_size:14 fl oz
+Soy sauce,soy sauce made from soy and wheat,soy sauce,pantry,vegan,unparseable_size:10 fl oz

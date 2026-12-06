@@ -131,3 +131,109 @@ def cache_set_json(
     cache_key: str, payload: dict[str, Any] | list[Any], db_path: Path | None = None
 ) -> None:
     cache_set(cache_key, json.dumps(payload), db_path)
+
+
+_MAX_SAVED_PLAN_NAME_LEN = 120
+
+
+def _normalize_plan_name(name: str | None) -> str:
+    cleaned = (name or "").strip()
+    if not cleaned:
+        return "Weekly plan"
+    if len(cleaned) > _MAX_SAVED_PLAN_NAME_LEN:
+        return cleaned[:_MAX_SAVED_PLAN_NAME_LEN]
+    return cleaned
+
+
+def save_plan(
+    constraints: dict[str, Any],
+    plan: dict[str, Any],
+    *,
+    name: str | None = None,
+    db_path: Path | None = None,
+) -> int:
+    """Insert a saved plan; returns new row id."""
+    created_at = _utc_now_iso()
+    plan_name = _normalize_plan_name(name)
+    constraints_json = json.dumps(constraints)
+    plan_json = json.dumps(plan)
+    with get_connection(db_path) as conn:
+        cursor = conn.execute(
+            """
+            INSERT INTO saved_plans (name, constraints_json, plan_json, created_at)
+            VALUES (?, ?, ?, ?)
+            """,
+            (plan_name, constraints_json, plan_json, created_at),
+        )
+        conn.commit()
+        return int(cursor.lastrowid)
+
+
+def list_saved_plans(db_path: Path | None = None) -> list[dict[str, Any]]:
+    """Summaries for UI list, newest first."""
+    with get_connection(db_path) as conn:
+        rows = conn.execute(
+            """
+            SELECT id, name, constraints_json, plan_json, created_at
+            FROM saved_plans
+            ORDER BY datetime(created_at) DESC, id DESC
+            """
+        ).fetchall()
+
+    summaries: list[dict[str, Any]] = []
+    for row_id, name, constraints_json, plan_json, created_at in rows:
+        try:
+            plan = json.loads(plan_json)
+        except json.JSONDecodeError:
+            plan = {}
+        totals = plan.get("totals") or {}
+        summaries.append(
+            {
+                "id": int(row_id),
+                "name": name or "Weekly plan",
+                "created_at": created_at,
+                "feasible": bool(plan.get("feasible")),
+                "totals": {
+                    "cost_usd": totals.get("cost_usd", 0),
+                    "calories": totals.get("calories", 0),
+                    "protein_g": totals.get("protein_g", 0),
+                },
+            }
+        )
+    return summaries
+
+
+def get_saved_plan(plan_id: int, db_path: Path | None = None) -> dict[str, Any] | None:
+    with get_connection(db_path) as conn:
+        row = conn.execute(
+            """
+            SELECT id, name, constraints_json, plan_json, created_at
+            FROM saved_plans
+            WHERE id = ?
+            """,
+            (plan_id,),
+        ).fetchone()
+    if row is None:
+        return None
+
+    row_id, name, constraints_json, plan_json, created_at = row
+    try:
+        constraints = json.loads(constraints_json)
+        plan = json.loads(plan_json)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Saved plan {plan_id} has invalid JSON.") from exc
+
+    return {
+        "id": int(row_id),
+        "name": name or "Weekly plan",
+        "created_at": created_at,
+        "constraints": constraints,
+        "plan": plan,
+    }
+
+
+def delete_saved_plan(plan_id: int, db_path: Path | None = None) -> bool:
+    with get_connection(db_path) as conn:
+        cursor = conn.execute("DELETE FROM saved_plans WHERE id = ?", (plan_id,))
+        conn.commit()
+        return cursor.rowcount > 0

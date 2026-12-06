@@ -57,8 +57,10 @@ class USDAClient:
         cache_key = self._search_cache_key(q)
         cached = cache_get_fresh(cache_key, SEARCH_CACHE_TTL_SECONDS)
         if cached is not None:
+            logger.debug("USDA search cache hit query=%r", q)
             payload = json.loads(cached)
         else:
+            logger.info("USDA search GET query=%r", q)
             try:
                 response = requests.get(
                     USDA_SEARCH_URL,
@@ -80,6 +82,7 @@ class USDAClient:
             else:
                 cache_set(cache_key, response.text)
                 payload = response.json()
+                logger.debug("USDA search cached %s result(s)", len(payload.get("foods", [])))
 
         ids: list[int] = []
         for food in payload.get("foods", []):
@@ -111,9 +114,11 @@ class USDAClient:
         cache_key = self._cache_key(food_id)
         cached = cache_get_fresh(cache_key, DEFAULT_CACHE_TTL_SECONDS)
         if cached is not None:
+            logger.debug("USDA food cache hit fdc_id=%s", food_id)
             return self._normalize_nutrients(json.loads(cached), food_id)
 
         url = USDA_FOOD_URL.format(fdc_id=food_id)
+        logger.info("USDA food GET fdc_id=%s", food_id)
         try:
             response = requests.get(
                 url,
@@ -130,6 +135,7 @@ class USDAClient:
             return None
 
         cache_set(cache_key, response.text)
+        logger.debug("USDA food cached fdc_id=%s", food_id)
         return self._normalize_nutrients(response.json(), food_id)
 
     def _normalize_nutrients(

@@ -3,85 +3,288 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BudgetPlate</title>
+  <title>BudgetPlate — Weekly grocery planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/css/main.css" />
 </head>
-<body>
-  <main class="container" id="app-main">
-    <header class="page-header">
-      <h1>BudgetPlate</h1>
-      <p class="tagline">Cheapest weekly grocery list for your calorie and protein goals.</p>
+<body class="app-body">
+  <div class="app-shell" id="app-main">
+    <header class="app-topbar">
+      <div class="app-topbar__inner">
+        <a href="/" class="app-brand">
+          <span class="app-brand__text">BudgetPlate</span>
+        </a>
+        <nav class="app-nav" aria-label="Main">
+          <button type="button" class="app-nav__link is-active" id="nav-planner" data-tab="goals">Planner</button>
+          <button type="button" class="app-nav__link" id="nav-saved" data-tab="saved">Saved plans</button>
+          <button type="button" class="app-nav__link" id="nav-guide-open" aria-haspopup="dialog" aria-controls="guide-dialog">
+            Guide
+          </button>
+        </nav>
+        <p id="topbar-context" class="app-topbar__context" aria-live="polite"></p>
+      </div>
     </header>
 
-    <form id="goal-form" class="goal-form" novalidate>
-      <fieldset>
-        <legend>Nutrition goals</legend>
-        <label>
-          Weekly calories
-          <input type="number" name="calories" id="calories" min="1" value="2200" required inputmode="numeric" autocomplete="off" />
-        </label>
-        <label>
-          Protein (g)
-          <input type="number" name="protein_g" id="protein_g" min="0" step="1" value="150" required inputmode="numeric" autocomplete="off" />
-        </label>
-      </fieldset>
+    <main class="app-main">
+      <div class="planner-workspace">
+        <aside class="left-rail" aria-label="Plan settings">
+          <div class="left-rail__intro">
+            <h1 class="left-rail__title">Build your week</h1>
+            <p class="left-rail__subtitle">Set targets, pick staples, and optimize for store prices near you.</p>
+          </div>
 
-      <fieldset>
-        <legend>Budget &amp; store</legend>
-        <label>
-          Weekly budget (USD)
-          <input type="number" name="budget_usd" id="budget_usd" min="0.01" step="0.01" value="50" required inputmode="decimal" />
-        </label>
-        <label>
-          Zip code (for store prices)
-          <input type="text" name="zip_code" id="zip_code" maxlength="10" value="28677" required inputmode="numeric" autocomplete="postal-code" />
-        </label>
-      </fieldset>
+          <div class="tabs" role="tablist" aria-label="Planner sections">
+            <button type="button" class="tabs__tab is-active" role="tab" id="tab-goals" aria-selected="true" aria-controls="tab-panel-goals" data-tab="goals">Goals</button>
+            <button type="button" class="tabs__tab" role="tab" id="tab-staples" aria-selected="false" aria-controls="tab-panel-staples" data-tab="staples" tabindex="-1">Staples</button>
+            <button type="button" class="tabs__tab" role="tab" id="tab-diet" aria-selected="false" aria-controls="tab-panel-diet" data-tab="diet" tabindex="-1">Diet</button>
+          </div>
 
-      <fieldset>
-        <legend>Dietary exclusions</legend>
-        <label>
-          <span class="visually-hidden">Dietary exclusions</span>
-          <textarea name="exclusions" id="exclusions" rows="2" placeholder="dairy, shellfish — optional, comma-separated"></textarea>
-        </label>
-      </fieldset>
+          <form id="goal-form" class="goal-form" novalidate>
+            <div id="tab-panel-goals" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-goals">
+              <p class="preset-row-label">Quick presets</p>
+              <div class="preset-chips" role="group" aria-label="Goal presets">
+                <button type="button" class="preset-chip" data-preset="woman">Active woman</button>
+                <button type="button" class="preset-chip" data-preset="man">Active man</button>
+                <button type="button" class="preset-chip" data-preset="athlete">Athlete</button>
+              </div>
+              <div class="field">
+                <label for="calories">Weekly calories</label>
+                <input type="number" name="calories" id="calories" min="1" value="18000" required inputmode="numeric" autocomplete="off" aria-describedby="calories-hint" />
+                <p class="field-hint" id="calories-hint">Seven-day total · <button type="button" class="inline-link" data-open-guide="calories">See ranges</button></p>
+              </div>
+              <div class="field">
+                <label for="protein_g">Protein (g / week)</label>
+                <input type="number" name="protein_g" id="protein_g" min="0" step="1" value="400" required inputmode="numeric" autocomplete="off" aria-describedby="protein-hint" />
+                <p class="field-hint" id="protein-hint">Weekly grams · typical adults ~300–560 g</p>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="budget_usd">Weekly budget</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix" aria-hidden="true">$</span>
+                    <input type="number" name="budget_usd" id="budget_usd" min="0.01" step="0.01" value="50" required inputmode="decimal" class="input-has-prefix" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="zip_code">Zip code</label>
+                  <input type="text" name="zip_code" id="zip_code" maxlength="10" value="28677" required inputmode="numeric" autocomplete="postal-code" />
+                </div>
+              </div>
+            </div>
 
-      <div class="form-actions">
-        <button type="submit" id="submit-btn">
-          <span class="btn-label">Build my plan</span>
-        </button>
+            <div id="tab-panel-staples" class="tab-panel" role="tabpanel" aria-labelledby="tab-staples" hidden>
+
+              <div class="staples-picker" aria-describedby="food-allowlist-hint">
+                <div class="staples-picker__toolbar">
+                  <input type="search" id="food-allowlist-search" class="staples-picker__search" placeholder="Search staples…" autocomplete="off" aria-label="Search staples" disabled />
+                  <div class="staples-picker__actions">
+                    <button type="button" id="foods-select-all" class="staples-picker__action" disabled>Select all</button>
+                    <button type="button" id="foods-clear-all" class="staples-picker__action" disabled>Clear</button>
+                  </div>
+                  <div class="staples-picker__summary">
+                    <div class="staples-picker__progress" aria-hidden="true">
+                      <div class="staples-picker__progress-fill" id="foods-progress-fill"></div>
+                    </div>
+                    <p class="staples-picker__count" id="foods-selected-count" aria-live="polite">—</p>
+                  </div>
+                </div>
+                <p class="visually-hidden" id="food-allowlist-hint">Only selected staples are included in the optimized plan.</p>
+                <div id="food-allowlist" class="staples-picker__list food-allowlist--rail" aria-busy="true">
+                  <div class="staples-picker__loading">
+                    <span class="food-allowlist-loading-spinner" aria-hidden="true"></span>
+                    <span>Loading staples…</span>
+                  </div>
+                </div>
+                <p id="food-allowlist-empty" class="staples-picker__empty hidden" role="status">No staples match your search.</p>
+              </div>
+            </div>
+
+            <div id="tab-panel-diet" class="tab-panel" role="tabpanel" aria-labelledby="tab-diet" hidden>
+              <div class="field">
+                <label for="exclusions">Dietary exclusions</label>
+                <textarea name="exclusions" id="exclusions" rows="4" placeholder="dairy, shellfish — optional, comma-separated"></textarea>
+                <p class="field-hint">We filter staples whose names match these terms (case-insensitive).</p>
+              </div>
+            </div>
+
+            <div class="left-rail__footer" id="left-rail-footer">
+              <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
+                <span class="btn-label">Build plan</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="tab-panel-saved" class="tab-panel tab-panel--saved" role="tabpanel" aria-labelledby="nav-saved" hidden>
+            <p class="field-hint field-hint--tight">Saved on this device. Load a plan to restore goals and your grocery list.</p>
+            <p id="saved-plans-status" class="saved-plans-status" aria-live="polite"></p>
+            <ul id="saved-plans-list" class="saved-plans-list saved-plans-list--rail" aria-busy="true">
+              <li class="saved-plans-empty">Loading saved plans…</li>
+            </ul>
+          </div>
+
+          <section id="error" class="message error hidden" role="alert" aria-live="assertive"></section>
+        </aside>
+
+        <section class="results-canvas" aria-labelledby="results-heading">
+          <header class="results-canvas__header">
+            <h2 class="results-canvas__title" id="results-heading">Weekly plan</h2>
+            <p class="results-canvas__subtitle">Optimized cart for your goals and local prices</p>
+          </header>
+
+          <div id="plan-placeholder" class="empty-state" aria-live="polite">
+            <div class="empty-state__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14h6M9 18h6M9 10h6"/></svg>
+            </div>
+            <p class="empty-state__title">No plan yet</p>
+            <p class="empty-state__text" id="plan-placeholder-text">Configure goals and staples, then build to see your grocery list here.</p>
+            <ol class="empty-state__steps">
+              <li>Set calories, protein, and budget</li>
+              <li>Choose staples to include</li>
+              <li>Build plan</li>
+            </ol>
+          </div>
+
+          <div id="plan-skeleton" class="plan-skeleton hidden" aria-hidden="true">
+            <div class="skeleton kpi-skeleton"></div>
+            <div class="skeleton table-skeleton"></div>
+          </div>
+
+          <section id="results" class="results hidden" aria-live="polite">
+            <div id="success-badge" class="success-badge hidden" aria-hidden="true">
+              <span class="icon" aria-hidden="true">✓</span>
+              <span>Plan ready</span>
+            </div>
+            <p id="plan-message" class="plan-message"></p>
+            <p id="plan-store" class="plan-store"></p>
+            <div id="plan-totals" class="kpi-strip"></div>
+            <div id="save-plan-bar" class="save-plan-bar hidden">
+              <label class="save-plan-label">
+                Plan name
+                <input type="text" id="save-plan-name" maxlength="120" placeholder="e.g. Cut week — $48" autocomplete="off" />
+              </label>
+              <button type="button" id="save-plan-btn" class="btn btn-secondary">Save plan</button>
+              <p id="save-plan-feedback" class="save-plan-feedback visually-hidden" aria-live="polite"></p>
+            </div>
+            <div class="plan-table-wrap">
+              <table id="plan-table" class="plan-table hidden">
+                <thead>
+                  <tr>
+                    <th scope="col">Food</th>
+                    <th scope="col" class="num">Amount (g)</th>
+                    <th scope="col" class="num">Cost</th>
+                    <th scope="col" class="num">Calories</th>
+                    <th scope="col" class="num">Protein (g)</th>
+                  </tr>
+                </thead>
+                <tbody id="plan-table-body"></tbody>
+              </table>
+            </div>
+            <details class="raw-json hidden" id="raw-json-block">
+              <summary>Developer JSON</summary>
+              <pre id="results-json"></pre>
+            </details>
+          </section>
+        </section>
       </div>
-    </form>
+    </main>
+  </div>
 
-    <section id="error" class="message error hidden" role="alert" aria-live="assertive"></section>
+  <div class="mobile-cta-bar" id="mobile-cta-bar">
+    <button type="button" id="mobile-submit-btn" class="btn btn-primary btn-block">
+      <span class="btn-label">Build plan</span>
+    </button>
+  </div>
 
-    <section id="results" class="results hidden" aria-live="polite">
-      <div id="success-badge" class="success-badge hidden" aria-hidden="true">
-        <span class="icon" aria-hidden="true">✓</span>
-        <span>Plan ready</span>
+  <dialog id="guide-dialog" class="guide-dialog" aria-labelledby="guide-dialog-title">
+    <header class="guide-dialog__header">
+      <div class="guide-dialog__header-text">
+        <p class="guide-dialog__eyebrow">Reference</p>
+        <h2 id="guide-dialog-title" class="guide-dialog__title">Nutrition guide</h2>
       </div>
-      <h2>Your weekly plan</h2>
-      <p id="plan-message" class="plan-message"></p>
-      <p id="plan-store" class="plan-store"></p>
-      <div id="plan-totals" class="plan-totals"></div>
-      <table id="plan-table" class="plan-table hidden">
-        <thead>
-          <tr>
-            <th>Food</th>
-            <th>Amount (g)</th>
-            <th>Cost</th>
-            <th>Calories</th>
-            <th>Protein (g)</th>
-          </tr>
-        </thead>
-        <tbody id="plan-table-body"></tbody>
-      </table>
-      <details class="raw-json">
-        <summary>Raw JSON</summary>
-        <pre id="results-json"></pre>
-      </details>
-    </section>
-  </main>
+      <button type="button" class="guide-dialog__close" id="guide-dialog-close" aria-label="Close guide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="guide-dialog__body">
+      <p class="guide-callout" id="guide-calories">
+        General population estimates for healthy adults — not medical advice. Tailor targets to your age, activity, and health.
+        All calorie numbers below are <strong>weekly totals</strong> (seven days).
+      </p>
+      <section class="guide-grid" id="guide-content" aria-label="Calorie and protein reference">
+        <article class="guide-card guide-card--wide">
+          <h3 class="guide-card__title">Balanced diet basics</h3>
+          <p class="guide-card__text">
+            Build plates from vegetables and fruit, whole grains, lean protein, and dairy or fortified alternatives,
+            with mostly unsaturated fats and limited added sugar and sodium.
+          </p>
+          <p class="guide-card__tip"><strong>Budget tip:</strong> beans, eggs, rice, oats, frozen vegetables, and store brands often deliver the best cost per calorie and protein.</p>
+        </article>
+
+        <article class="guide-card">
+          <h3 class="guide-card__title">Women</h3>
+          <ul class="guide-metrics">
+            <li>
+              <span class="guide-metrics__label">Less active</span>
+              <span class="guide-metrics__value">11.2k–14k kcal</span>
+              <span class="guide-metrics__hint">≈1,600–2,000 / day</span>
+            </li>
+            <li>
+              <span class="guide-metrics__label">Moderately active</span>
+              <span class="guide-metrics__value">12.6k–15.4k kcal</span>
+              <span class="guide-metrics__hint">≈1,800–2,200 / day</span>
+            </li>
+            <li>
+              <span class="guide-metrics__label">Protein</span>
+              <span class="guide-metrics__value">350–490 g</span>
+              <span class="guide-metrics__hint">per week · more when training</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3 class="guide-card__title">Men</h3>
+          <ul class="guide-metrics">
+            <li>
+              <span class="guide-metrics__label">Less active</span>
+              <span class="guide-metrics__value">14k–16.8k kcal</span>
+              <span class="guide-metrics__hint">≈2,000–2,400 / day</span>
+            </li>
+            <li>
+              <span class="guide-metrics__label">Moderately active</span>
+              <span class="guide-metrics__value">16.8k–19.6k kcal</span>
+              <span class="guide-metrics__hint">≈2,400–2,800 / day</span>
+            </li>
+            <li>
+              <span class="guide-metrics__label">Protein</span>
+              <span class="guide-metrics__value">420–630 g</span>
+              <span class="guide-metrics__hint">per week · more when training</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="guide-card guide-card--featured guide-card--wide">
+          <h3 class="guide-card__title">Athletes &amp; heavy training</h3>
+          <div class="guide-feature-row">
+            <div>
+              <p class="guide-metrics__label">Weekly calories</p>
+              <p class="guide-feature-value">17.5k–28k+</p>
+              <p class="guide-metrics__hint">≈2,500–4,000+ per day when volume is high</p>
+            </div>
+            <div>
+              <p class="guide-metrics__label">Protein</p>
+              <p class="guide-feature-value">1.2–2.0 g/kg/day</p>
+              <p class="guide-metrics__hint">e.g. 560–980 g/week for a 70&nbsp;kg athlete at the upper end</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
   <script src="/static/js/app.js"></script>
 </body>
 </html>

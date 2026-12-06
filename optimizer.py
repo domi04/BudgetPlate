@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import numpy as np
 from scipy.optimize import linprog
 
 from catalog import FoodCatalog, FoodItem
+from config import Config
 from constraints import PlanConstraints
 
-MAX_GRAMS_PER_FOOD_PER_WEEK = 3500.0
 MIN_GRAMS_IN_PLAN = 5.0
+
+logger = logging.getLogger(__name__)
 
 
 class MealPlanOptimizer:
@@ -20,6 +23,13 @@ class MealPlanOptimizer:
     ) -> dict[str, Any]:
         """Return a weekly grocery plan minimizing cost under calorie, protein, and budget caps."""
         foods = catalog.available_items()
+        logger.info(
+            "Optimizer start: %s foods, targets cal=%s protein_g=%s budget=$%.2f",
+            len(foods),
+            constraints.calories,
+            constraints.protein_g,
+            constraints.budget_usd,
+        )
         base_response: dict[str, Any] = {
             "stub": False,
             "constraints": constraints.to_dict(),
@@ -28,6 +38,7 @@ class MealPlanOptimizer:
         }
 
         if not foods:
+            logger.warning("Optimizer: no foods available for LP")
             return {
                 **base_response,
                 "feasible": False,
@@ -39,8 +50,18 @@ class MealPlanOptimizer:
 
         result = self._solve(constraints, foods, include_budget=True)
         if result["feasible"]:
+            totals = result["totals"]
+            logger.info(
+                "Optimizer feasible within budget: %s line items, $%.2f, "
+                "%.0f cal, %.1f g protein",
+                len(result["items"]),
+                totals["cost_usd"],
+                totals["calories"],
+                totals["protein_g"],
+            )
             return {**base_response, **result, "min_budget_message": None}
 
+        logger.info("Optimizer infeasible within budget; solving without budget cap")
         unconstrained = self._solve(constraints, foods, include_budget=False)
         min_budget_message = None
         if unconstrained["feasible"]:
@@ -57,6 +78,10 @@ class MealPlanOptimizer:
                 "These calorie and protein targets cannot be met with the available staple foods. "
                 "Try lowering protein or calories, or expanding the food catalog."
             )
+            logger.warning("Optimizer: targets infeasible even without budget constraint")
+
+        if min_budget_message:
+            logger.info("Minimum weekly cost for macros: %s", min_budget_message)
 
         return {
             **base_response,
@@ -91,7 +116,14 @@ class MealPlanOptimizer:
             A_ub.append(cost_per_g)
             b_ub.append(constraints.budget_usd)
 
-        bounds = [(0.0, MAX_GRAMS_PER_FOOD_PER_WEEK) for _ in range(n)]
+        cap = Config.MAX_GRAMS_PER_FOOD_PER_WEEK
+        bounds = [(0.0, cap) for _ in range(n)]
+        logger.debug(
+            "LP solve n=%s include_budget=%s max_g_per_food=%.0f",
+            n,
+            include_budget,
+            cap,
+        )
         solution = linprog(
             c=cost_per_g,
             A_ub=np.array(A_ub, dtype=float),
@@ -101,6 +133,12 @@ class MealPlanOptimizer:
         )
 
         if not solution.success:
+            logger.debug(
+                "LP infeasible include_budget=%s status=%s message=%s",
+                include_budget,
+                solution.status,
+                solution.message,
+            )
             return {"feasible": False}
 
         grams = solution.x

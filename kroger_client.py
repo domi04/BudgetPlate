@@ -78,8 +78,10 @@ class KrogerClient:
                 if cache_age_seconds(fetched_at) <= max_age:
                     token = token_payload.get("access_token")
                     if token:
+                        logger.debug("Kroger OAuth token from cache")
                         return str(token)
 
+        logger.info("Kroger OAuth token POST (refresh)")
         auth_bytes = f"{self.client_id}:{self.client_secret}".encode("utf-8")
         auth_header = base64.b64encode(auth_bytes).decode("ascii")
 
@@ -107,6 +109,7 @@ class KrogerClient:
         token = response.json().get("access_token")
         if not token:
             raise KrogerClientError("Kroger token response missing access_token.")
+        logger.debug("Kroger OAuth token obtained and cached")
         return str(token)
 
     def _auth_headers(self) -> dict[str, str]:
@@ -121,8 +124,10 @@ class KrogerClient:
     ) -> dict[str, Any] | None:
         cached = cache_get_fresh(cache_key, cache_ttl_seconds)
         if cached is not None:
+            logger.debug("Kroger GET cache hit %s", cache_key)
             return json.loads(cached)
 
+        logger.info("Kroger GET %s params=%s", url, {k: v for k, v in params.items()})
         try:
             response = requests.get(
                 url,
@@ -148,6 +153,7 @@ class KrogerClient:
             return None
 
         cache_set(cache_key, response.text)
+        logger.debug("Kroger GET cached %s", cache_key)
         return response.json()
 
     @staticmethod
@@ -180,8 +186,10 @@ class KrogerClient:
         if cached is not None:
             locations = json.loads(cached).get("data") or []
             if locations:
+                logger.debug("Kroger locations cache hit zip=%s", zip_clean)
                 return self._normalize_location(locations[0], zip_clean)
 
+        logger.info("Kroger locations GET zip=%s radius=%s", zip_clean, radius_miles)
         params = {
             "filter.zipCode.near": zip_clean,
             "filter.radiusInMiles": radius_miles,
@@ -219,7 +227,14 @@ class KrogerClient:
             return None
 
         cache_set(cache_key, response.text)
-        return self._normalize_location(locations[0], zip_clean)
+        loc = self._normalize_location(locations[0], zip_clean)
+        logger.info(
+            "Kroger store for zip=%s: %s (%s)",
+            zip_clean,
+            loc.get("name"),
+            loc.get("location_id"),
+        )
+        return loc
 
     def search_products(
         self, term: str, location_id: str, limit: int = 5

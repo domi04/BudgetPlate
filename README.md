@@ -143,7 +143,7 @@ BudgetPlate/
 ├── static/                # index.html, css/, js/
 ├── data/staples.csv       # Curated staples (~90 rows)
 ├── scripts/build_staples.py
-├── docs/                  # Screenshots + IMPLEMENTATION_PLAN.md
+├── docs/                  # Screenshots
 ├── nl_parser.py           # Unused stub (stretch; not in final app)
 ├── vector_search.py       # Unused stub (stretch; not in final app)
 ├── .env.example
@@ -222,7 +222,7 @@ curl -s "http://127.0.0.1:5000/api/staples" | head
 
 ## 8. AI-Assisted Development Disclosure
 
-**AI tools used:** Cursor (AI-assisted IDE), Claude (via Cursor), and GitHub Copilot.
+**AI tools used:** VSCode (AI-assisted IDE), Claude, and GitHub Copilot (in VSCode).
 
 ### How AI was used
 

@@ -68,8 +68,7 @@ class MealPlanOptimizer:
             min_cost = unconstrained["totals"]["cost_usd"]
             min_budget_message = f"This target needs at least ${min_cost:.2f} per week at current store prices."
             message = (
-                f"Targets cannot be met within ${constraints.budget_usd:.2f} per week. "
-                f"{min_budget_message}"
+                f"Targets cannot be met within ${constraints.budget_usd:.2f} per week."
             )
         else:
             message = (

@@ -143,7 +143,7 @@ BudgetPlate/
 ├── static/                # index.html, css/, js/
 ├── data/staples.csv       # Curated staples (~90 rows)
 ├── scripts/build_staples.py
-├── docs/                  # Screenshots
+├── docs/                  # Screenshots + Powerpoint presentation
 ├── nl_parser.py           # Unused stub (stretch; not in final app)
 ├── vector_search.py       # Unused stub (stretch; not in final app)
 ├── .env.example

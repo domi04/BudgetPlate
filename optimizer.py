@@ -66,9 +66,7 @@ class MealPlanOptimizer:
         min_budget_message = None
         if unconstrained["feasible"]:
             min_cost = unconstrained["totals"]["cost_usd"]
-            min_budget_message = (
-                f"This target needs at least ${min_cost:.2f} per week at current store prices."
-            )
+            min_budget_message = f"This target needs at least ${min_cost:.2f} per week at current store prices."
             message = (
                 f"Targets cannot be met within ${constraints.budget_usd:.2f} per week. "
                 f"{min_budget_message}"
@@ -78,7 +76,9 @@ class MealPlanOptimizer:
                 "These calorie and protein targets cannot be met with the available staple foods. "
                 "Try lowering protein or calories, or expanding the food catalog."
             )
-            logger.warning("Optimizer: targets infeasible even without budget constraint")
+            logger.warning(
+                "Optimizer: targets infeasible even without budget constraint"
+            )
 
         if min_budget_message:
             logger.info("Minimum weekly cost for macros: %s", min_budget_message)
@@ -102,7 +102,9 @@ class MealPlanOptimizer:
         n = len(foods)
         cost_per_g = np.array([f.cost_per_100g / 100.0 for f in foods], dtype=float)
         cal_per_g = np.array([f.calories_per_100g / 100.0 for f in foods], dtype=float)
-        prot_per_g = np.array([f.protein_g_per_100g / 100.0 for f in foods], dtype=float)
+        prot_per_g = np.array(
+            [f.protein_g_per_100g / 100.0 for f in foods], dtype=float
+        )
 
         A_ub = [
             -cal_per_g,

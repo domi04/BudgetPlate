@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass, field
@@ -54,7 +55,9 @@ class FoodCatalog:
 
         df = pd.read_csv(csv_path)
         for _, row in df.iterrows():
-            tags = str(row.get("tags", "")).split(",") if pd.notna(row.get("tags")) else []
+            tags = (
+                str(row.get("tags", "")).split(",") if pd.notna(row.get("tags")) else []
+            )
             tags = [t.strip() for t in tags if t.strip()]
             catalog.items.append(
                 FoodItem(
@@ -145,7 +148,9 @@ class FoodCatalog:
             )
             allowed_set = {n.casefold() for n in allowed_canonical}
 
-        merge_targets = len(allowed_canonical) if allowed_set is not None else len(self.items)
+        merge_targets = (
+            len(allowed_canonical) if allowed_set is not None else len(self.items)
+        )
         logger.info(
             "Merging catalog: %s staples to price (%s total in CSV), zip=%s, exclusions=%s",
             merge_targets,
@@ -270,7 +275,9 @@ def _merge_single_item(
     if nutrients is None:
         item.available = False
         item.merge_notes = "USDA nutrition unavailable."
-        logger.debug("Skipped %s: usda_missing (fdc_id=%s)", item.name, item.usda_fdc_id)
+        logger.debug(
+            "Skipped %s: usda_missing (fdc_id=%s)", item.name, item.usda_fdc_id
+        )
         return item, {"name": item.name, "reason": "usda_missing"}
 
     item.calories_per_100g = nutrients.get("calories_per_100g")
@@ -324,13 +331,13 @@ def _is_excluded(item: FoodItem, exclusion_terms: list[str]) -> bool:
     if not exclusion_terms:
         return False
 
-    haystacks = [
-        item.name.lower(),
-        item.category.lower(),
-        " ".join(item.tags).lower(),
-    ]
     for term in exclusion_terms:
-        for text in haystacks:
-            if term in text:
-                return True
+        if any(tag.casefold() == f"{term}-free" for tag in item.tags):
+            continue
+        if any(tag.casefold() == term for tag in item.tags):
+            return True
+        if item.category.casefold() == term:
+            return True
+        if re.search(rf"\b{re.escape(term)}s?\b", item.name, re.IGNORECASE):
+            return True
     return False
